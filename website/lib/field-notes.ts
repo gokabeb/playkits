@@ -13,11 +13,12 @@ export const fieldNotes: FieldNote[] = [
   {
     slug: "more-than-a-board-game",
     title: "More than a board game",
-    date: "2016-01",
-    summary: "Where Playkits started: a KQED Perspectives piece about Catan, family, and finding sanctuary in play.",
+    date: "2025-04",
+    summary: "Where Playkits started: a KQED Perspectives piece about Catan, a father, and finding a way through grief in play.",
     body: [
-      "Long before there was a box, there was a board game. In a KQED Perspectives piece, Karan wrote about Catan — and how the game was never really about winning or losing.",
-      "It was about learning, bonding, and finding sanctuary together. That idea, that play can be a safe place, is the seed every playkit grows from.",
+      "When Karan couldn't play sports, his father found another way to connect with him: board games. Catan became their thing.",
+      "After his father died, those games became a way to work through what words couldn't express. In a KQED Perspectives piece, Karan wrote that Catan was never only about winning or losing. It was about learning, bonding, and finding sanctuary together.",
+      "Playkits grew from that: the idea that play can be a safe place, and that the right tools can help a child find it.",
     ],
   },
   {
