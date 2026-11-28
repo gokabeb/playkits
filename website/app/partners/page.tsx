@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 }
 
 const partnerTypes = [
-  { name: "Schools", body: "Counselors and teachers use the kits in calm corners and small groups." },
-  { name: "Foster care", body: "A kit that is a child's own, to keep through placements and transitions." },
+  { name: "Schools", body: "Trauma-informed play tools for the classroom." },
+  { name: "Foster care", body: "Tools for children in transition." },
   { name: "Shelters", body: "Something steady and quiet for children in a place that is neither." },
   { name: "Humanitarian", body: "Wordless tools that work across languages, for families in crisis." },
 ]
@@ -20,7 +20,7 @@ const steps = [
   { name: "Discovery call", body: "We learn who you serve, what your staff already do, and where play could help." },
   { name: "Choosing kits", body: "Together we pick the kits that fit your children's ages and your setting." },
   { name: "Staff training", body: "Your frontline staff learn what each tool is for and how to introduce it." },
-  { name: "Ongoing support", body: "A check-in call every quarter for the first year, and new kits as you need them." },
+  { name: "Ongoing support", body: "A check-in call every quarter for the first year." },
 ]
 
 export default function PartnersPage() {

@@ -1,23 +1,45 @@
-import { describe, it, expect, vi } from "vitest"
-import { render, screen } from "@testing-library/react"
+import { describe, it, expect } from "vitest"
+import { act } from "react"
+import { renderToString } from "react-dom/server"
+import { hydrateRoot } from "react-dom/client"
 import { anchor } from "@/lib/kits"
+import { BoxScene } from "@/components/scene/box-scene"
 
-// Visitors who ask for reduced motion get the box already open, with no scroll-driven scene.
-vi.mock("framer-motion", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("framer-motion")>()),
-  useReducedMotion: () => true,
-}))
-
-const { BoxScene } = await import("@/components/scene/box-scene")
+// This visitor has asked their system for reduced motion. Set before anything reads it.
+const reduceMatchMedia = (query: string) =>
+  ({
+    matches: query.includes("prefers-reduced-motion: reduce"),
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  }) as unknown as MediaQueryList
+window.matchMedia = reduceMatchMedia
 
 describe("BoxScene with reduced motion", () => {
-  it("shows every tool landed and drops the tall scroll track", () => {
-    const { container } = render(<BoxScene />)
+  it("hydrates the server HTML without a mismatch, then shows the box open", async () => {
+    // A real server has no window, so its HTML can't know the preference: it must be the closed box.
+    const html = renderToString(<BoxScene />)
+    expect(html).toContain("h-[320vh]")
+
+    const container = document.createElement("div")
+    container.innerHTML = html
+    document.body.appendChild(container)
+    const errors: unknown[] = []
+    await act(async () => {
+      hydrateRoot(container, <BoxScene />, { onRecoverableError: (e) => errors.push(e) })
+    })
+    expect(errors).toEqual([])
+
     const section = container.querySelector("section")!
     expect(section.className).not.toContain("h-[320vh]")
     for (const tool of anchor.tools) {
-      const art = screen.getAllByRole("img", { name: tool.name })[0]
-      expect(art.parentElement!.style.opacity).toBe("1")
+      const art = [...container.querySelectorAll('[role="img"]')].find((el) => el.getAttribute("aria-label") === tool.name)
+      expect(art, tool.name).toBeDefined()
+      expect((art!.parentElement as HTMLElement).style.opacity).toBe("1")
     }
   })
 })

@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion"
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion"
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion"
 import { anchor, kits, type Kit, type KitSlug } from "@/lib/kits"
 import { impact } from "@/lib/impact"
 import {
@@ -39,7 +40,7 @@ function useBreakpoint(): Breakpoint {
 
 export function BoxScene() {
   const section = useRef<HTMLElement>(null)
-  const reduce = useReducedMotion()
+  const reduce = usePrefersReducedMotion()
   const bp = useBreakpoint()
   const [progress, setProgress] = useState(0)
   const [kitSlug, setKitSlug] = useState<KitSlug>("anchor")
@@ -67,11 +68,15 @@ export function BoxScene() {
     <section
       ref={section}
       aria-label="Inside a Playkit"
+      data-scene-track
       className={cn("relative", reduce ? "" : "h-[320vh]")}
     >
-      <SceneFallback kit={anchor} className="sr-only" />
+      <div data-scene-sr>
+        <SceneFallback kit={anchor} className="sr-only" />
+      </div>
 
       <div
+        data-scene-stage
         className={cn(
           "relative h-[100svh] min-h-[620px] overflow-hidden",
           !reduce && "sticky top-0",
@@ -179,6 +184,7 @@ export function BoxScene() {
           animate={{ opacity: landed ? 1 : 0, y: landed ? 0 : 12 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           style={{ pointerEvents: landed ? "auto" : "none" }}
+          inert={!landed}
         >
           <MarginNote className="mb-3 ml-2" rotate={-3}>
             tap a number to see why it&apos;s in the box
@@ -195,7 +201,11 @@ export function BoxScene() {
       </div>
 
       {/* Phones: kit tabs sit under the stage. */}
-      <div className="relative z-40 px-4 pb-6 md:hidden">
+      <div
+        data-scene-tabs
+        className={cn("relative z-40 px-4 pb-6 transition-opacity duration-500 md:hidden", !landed && "opacity-40")}
+        inert={!landed}
+      >
         <MarginNote className="mb-3 ml-1" rotate={-2}>
           tap a number to see why it&apos;s in the box
         </MarginNote>
@@ -209,6 +219,8 @@ export function BoxScene() {
       </div>
 
       <noscript>
+        {/* Without JS nothing scrolls the scene: drop the track and the sticky stage so the list reads below it. */}
+        <style>{`[data-scene-track]{height:auto!important}[data-scene-stage]{position:relative!important}[data-scene-sr],[data-scene-tabs]{display:none!important}`}</style>
         <SceneFallback kit={anchor} className="mx-auto max-w-2xl px-6 py-10" />
       </noscript>
     </section>
@@ -259,6 +271,7 @@ function Tools({
                 pointerEvents: landed ? "auto" : "none",
                 transition: "opacity 0.6s",
               }}
+              inert={!landed}
             >
               <PinTag
                 number={i + 1}

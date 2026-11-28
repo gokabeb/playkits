@@ -26,10 +26,10 @@ export default function GivePage() {
         <div className="mx-auto grid max-w-[88rem] gap-12 px-4 py-20 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="costs-title" className="font-display text-4xl leading-[1] sm:text-5xl">
-              What a kit costs
+              What funds a kit
             </h2>
             <p className="mt-5 text-lg text-ink-soft">
-              These are what we pay to fill each box. <Link href="/kits" className="ink-link">See what&apos;s inside</Link>.
+              The suggested gift to fund one of each kit. <Link href="/kits" className="ink-link">See what&apos;s inside</Link>.
             </p>
           </div>
           <dl className="divide-y divide-ink/15 border-y border-ink/15 lg:col-span-7 lg:col-start-6">

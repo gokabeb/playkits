@@ -24,7 +24,7 @@ export function ImpactLedger() {
             So far
           </h2>
           <p className="mt-6 max-w-[34ch] text-lg leading-relaxed text-paper/70">
-            These are real counts, and we update them as kits go out. Here is where things stand.
+            These are real counts. Here is where things stand.
           </p>
         </div>
 

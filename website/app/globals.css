@@ -142,6 +142,11 @@
 }
 
 /* Soft shadow of paper lying on paper. */
+/* On dark ink panels (the footer), an ink focus ring would vanish: use ochre. */
+.bg-ink :focus-visible {
+  outline-color: var(--ochre);
+}
+
 .paper-shadow {
   box-shadow:
     0 1px 0 color-mix(in oklab, var(--ink) 6%, transparent),

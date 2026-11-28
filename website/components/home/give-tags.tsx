@@ -22,13 +22,18 @@ export function GiveTags() {
               href={site.gofundme}
               target="_blank"
               rel="noopener noreferrer"
-              className="grain paper-shadow lift relative block w-full max-w-[15rem] border-[1.5px] border-ink bg-paper px-6 pb-7 pt-10 text-center [clip-path:polygon(18%_0,82%_0,100%_14%,100%_100%,0_100%,0_14%)]"
+              className="relative block w-full max-w-[15rem] px-6 pb-7 pt-10 text-center [filter:drop-shadow(0_8px_10px_color-mix(in_oklab,var(--ink)_22%,transparent))]"
               style={{ transform: `rotate(${t.rotate}deg)` }}
             >
+              {/* The tag's shape lives on its own layer so the clip never cuts off the keyboard focus ring. */}
+              <span
+                aria-hidden
+                className="grain absolute inset-0 border-[1.5px] border-ink bg-paper [clip-path:polygon(18%_0,82%_0,100%_14%,100%_100%,0_100%,0_14%)]"
+              />
               <span aria-hidden className="absolute left-1/2 top-3 h-3 w-3 -translate-x-1/2 rounded-full border-[1.5px] border-ink bg-paper-deep" />
-              <span className="block font-display text-6xl">{`$${t.amount}`}</span>
-              <span className="mt-3 block text-ink-soft">{t.what}</span>
-              <span className="mt-5 inline-block font-medium text-terracotta">{`Give $${t.amount}`}</span>
+              <span className="relative block font-display text-6xl">{`$${t.amount}`}</span>
+              <span className="relative mt-3 block text-ink-soft">{t.what}</span>
+              <span className="relative mt-5 inline-block font-medium text-terracotta">{`Give $${t.amount}`}</span>
             </a>
           </li>
         ))}
