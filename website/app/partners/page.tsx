@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { PageHeader } from "@/components/ui/page-header"
+import { photos } from "@/lib/photos"
 import { PartnerInquiry } from "@/components/home/partner-inquiry"
 
 export const metadata: Metadata = {
@@ -26,20 +27,20 @@ const steps = [
 export default function PartnersPage() {
   return (
     <main>
-      <PageHeader title="We work through people children already trust" note="that's you">
+      <PageHeader title="We work through people children already trust" photo={photos.adultAndChild}>
         Playkits doesn&apos;t go into homes or classrooms on its own. We partner with organizations that know
         the children they serve, and we give them the tools and the training.
       </PageHeader>
 
-      <section aria-labelledby="who-title" className="border-t border-ink/15">
-        <div className="mx-auto max-w-[88rem] px-4 py-20 sm:px-8">
-          <h2 id="who-title" className="font-display text-4xl leading-[1] sm:text-5xl">
+      <section aria-labelledby="who-title">
+        <div className="wrap py-20">
+          <h2 id="who-title" className="title">
             Who we partner with
           </h2>
-          <dl className="mt-12 grid gap-x-12 gap-y-8 sm:grid-cols-2">
-            {partnerTypes.map((p, i) => (
-              <div key={p.name} className={i % 2 === 1 ? "sm:mt-10" : undefined}>
-                <dt className="font-display text-3xl">{p.name}</dt>
+          <dl className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {partnerTypes.map((p) => (
+              <div key={p.name}>
+                <dt className="text-2xl font-semibold tracking-tight">{p.name}</dt>
                 <dd className="mt-2 max-w-[38ch] text-lg text-ink-soft">{p.body}</dd>
               </div>
             ))}
@@ -47,18 +48,18 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      <section aria-labelledby="steps-title" className="bg-paper-deep">
-        <div className="mx-auto max-w-[88rem] px-4 py-20 sm:px-8">
-          <h2 id="steps-title" className="font-display text-4xl leading-[1] sm:text-5xl">
+      <section aria-labelledby="steps-title" className="bg-sky">
+        <div className="wrap py-20">
+          <h2 id="steps-title" className="title">
             How a partnership goes
           </h2>
           <ol className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
-              <li key={s.name} className="relative border-t-[1.5px] border-ink pt-5">
-                <span aria-hidden className="font-hand text-4xl text-terracotta">
+              <li key={s.name}>
+                <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-ink font-semibold text-white">
                   {i + 1}
                 </span>
-                <h3 className="mt-1 font-display text-2xl">{s.name}</h3>
+                <h3 className="mt-4 text-2xl font-semibold tracking-tight">{s.name}</h3>
                 <p className="mt-2 leading-relaxed text-ink-soft">{s.body}</p>
               </li>
             ))}

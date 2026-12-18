@@ -4,7 +4,7 @@ import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
 import { site } from "@/lib/site"
 
-describe("pill menu", () => {
+describe("mobile menu", () => {
   it("opens to show every page plus Give", () => {
     render(<Header />)
     const button = screen.getByRole("button", { name: /menu/i })
@@ -30,8 +30,8 @@ describe("footer", () => {
     const { container } = render(<Footer />)
     const hrefs = Array.from(container.querySelectorAll("a")).map((a) => a.getAttribute("href"))
     expect(hrefs).toContain(site.instagram)
+    expect(hrefs).toContain("https://www.playkits.org")
     expect(hrefs).toContain(`mailto:${site.email}`)
     expect(container.textContent).toContain("501(c)(3)")
-    expect(container.textContent).toContain("made by volunteers, by hand.")
   })
 })

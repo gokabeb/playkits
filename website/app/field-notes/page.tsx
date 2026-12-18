@@ -10,11 +10,11 @@ export const metadata: Metadata = {
 
 export default function FieldNotesPage() {
   return (
-    <main className="pb-10">
-      <PageHeader title="Field Notes" note="kept as we go">
+    <main className="pb-24">
+      <PageHeader title="Field Notes">
         Short notes on where Playkits came from, what we&apos;re learning, and the science behind the tools.
       </PageHeader>
-      <ul className="mx-auto max-w-[60rem] px-4 sm:px-8">
+      <ul className="wrap">
         {fieldNotes.map((note) => {
           const date = formatNoteDate(note.date)
           return (
@@ -23,11 +23,11 @@ export default function FieldNotesPage() {
                 href={`/field-notes/${note.slug}`}
                 className="group grid gap-2 py-8 sm:grid-cols-[9rem_1fr] sm:gap-8"
               >
-                <span className="pt-2 font-mono text-sm text-ink-soft">
+                <span className="pt-2 text-ink-soft">
                   {date && <time dateTime={note.date}>{date}</time>}
                 </span>
                 <span>
-                  <span className="block font-display text-3xl leading-tight transition-colors group-hover:text-terracotta sm:text-4xl">
+                  <span className="block text-3xl font-semibold leading-tight tracking-tight decoration-sun decoration-2 underline-offset-[6px] group-hover:underline">
                     {note.title}
                   </span>
                   <span className="mt-2 block max-w-[56ch] text-lg text-ink-soft">{note.summary}</span>

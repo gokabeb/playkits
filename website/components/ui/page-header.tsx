@@ -1,26 +1,27 @@
-import { MarginNote } from "./margin-note"
+import type { PhotoInfo } from "@/lib/photos"
+import { Photo } from "./photo"
 
-// Opening of an inner page: a large title, a short standfirst, and an optional pencil note.
+/** Opening of an inner page: a title, a short introduction, and an optional wide photo. */
 export function PageHeader({
   title,
   children,
-  note,
+  photo,
+  photoClassName = "",
 }: {
   title: string
   children?: React.ReactNode
-  note?: string
+  photo?: PhotoInfo
+  photoClassName?: string
 }) {
   return (
-    <header className="mx-auto max-w-[88rem] px-4 pb-16 pt-36 sm:px-8 sm:pt-44">
-      <div className="grid gap-8 lg:grid-cols-12">
-        <h1 className="font-display text-[clamp(3rem,8vw,7.5rem)] leading-[0.9] lg:col-span-8">{title}</h1>
-        {note && (
-          <MarginNote className="self-end text-2xl lg:col-span-3 lg:col-start-10" rotate={-4}>
-            {note}
-          </MarginNote>
-        )}
+    <header className="pt-32 sm:pt-40">
+      <div className="wrap pb-12 sm:pb-16">
+        <h1 className="max-w-[16ch] text-[clamp(2.75rem,7vw,5.5rem)] font-semibold leading-[1] tracking-[-0.04em]">
+          {title}
+        </h1>
+        {children && <div className="mt-6 max-w-[54ch] text-xl leading-relaxed text-ink-soft">{children}</div>}
       </div>
-      {children && <div className="mt-8 max-w-[52ch] text-xl leading-relaxed text-ink-soft">{children}</div>}
+      {photo && <Photo photo={photo} eager className={`h-[46vh] min-h-72 w-full sm:h-[68vh] ${photoClassName}`} />}
     </header>
   )
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { PageHeader } from "@/components/ui/page-header"
-import { MarginNote } from "@/components/ui/margin-note"
-import { StorySpread } from "@/components/home/story-spread"
+import { photos } from "@/lib/photos"
+import { site } from "@/lib/site"
 import { Book } from "@/components/home/book"
 import { impact } from "@/lib/impact"
 
@@ -16,21 +16,18 @@ const linkedin = "https://www.linkedin.com/in/karanguptasf/"
 export default function AboutPage() {
   return (
     <main>
-      <PageHeader title="A small group, making boxes by hand" note="no offices, no salaries">
+      <PageHeader title="Volunteers, making boxes of play" photo={photos.catan} photoClassName="h-auto min-h-0 aspect-[4/3] sm:h-auto sm:aspect-[16/10] object-[50%_15%]">
         Playkits.org is a volunteer-run nonprofit. We design kits of play tools for children who have been
         through hard things, and we get them into children&apos;s hands through organizations that already
         know them.
       </PageHeader>
 
-      <section aria-labelledby="founder-title" className="border-t border-ink/15">
-        <div className="mx-auto grid max-w-[88rem] gap-12 px-4 py-20 sm:px-8 lg:grid-cols-12">
+      <section aria-labelledby="founder-title">
+        <div className="wrap grid gap-12 py-20 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 id="founder-title" className="font-display text-4xl leading-[1] sm:text-5xl">
-              How it started
-            </h2>
-            <MarginNote className="mt-4" rotate={-2}>
+            <h2 id="founder-title" className="title">
               Karan Gupta, founder
-            </MarginNote>
+            </h2>
           </div>
           <div className="space-y-5 text-lg leading-relaxed lg:col-span-6 lg:col-start-7">
             <p>
@@ -42,25 +39,28 @@ export default function AboutPage() {
               didn&apos;t have words for. Later he found the neuroscience that explained what he&apos;d felt:
               play calms the body first, and a calm body is one that can heal.
             </p>
-            <blockquote className="border-l-[3px] border-terracotta py-1 pl-5 font-display text-2xl leading-snug">
+            <blockquote className="py-2 text-2xl font-semibold leading-snug tracking-tight">
               &ldquo;Play isn&apos;t just about escaping reality and pretending, but about connecting with it
               differently.&rdquo;
             </blockquote>
             <p>
-              Playkits is that idea, packed into a box.{" "}
-              <a href={linkedin} target="_blank" rel="noopener noreferrer" className="ink-link">
-                Karan on LinkedIn
+              Playkits is that idea, packed into a box. You can{" "}
+              <a href={site.kqed} target="_blank" rel="noopener noreferrer" className="text-link">
+                read Karan&apos;s KQED essay
+              </a>{" "}
+              or{" "}
+              <a href={linkedin} target="_blank" rel="noopener noreferrer" className="text-link">
+                find Karan on LinkedIn
               </a>
+              .
             </p>
           </div>
         </div>
       </section>
 
-      <StorySpread />
-
-      <section aria-labelledby="how-title" className="border-t border-ink/15">
-        <div className="mx-auto grid max-w-[88rem] gap-12 px-4 py-20 sm:px-8 lg:grid-cols-12">
-          <h2 id="how-title" className="font-display text-4xl leading-[1] sm:text-5xl lg:col-span-4">
+      <section aria-labelledby="how-title" className="bg-sky">
+        <div className="wrap grid gap-12 py-20 lg:grid-cols-12">
+          <h2 id="how-title" className="title lg:col-span-4">
             How we work
           </h2>
           <div className="space-y-5 text-lg leading-relaxed lg:col-span-6 lg:col-start-6">

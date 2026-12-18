@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
 import { kits } from "@/lib/kits"
+import { kitPhotos } from "@/lib/kit-photos"
 import { site } from "@/lib/site"
 import { PageHeader } from "@/components/ui/page-header"
-import { KitPlate } from "@/components/scene/kit-plate"
+import { Photo } from "@/components/ui/photo"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
@@ -13,58 +14,50 @@ export const metadata: Metadata = {
 
 export default function KitsPage() {
   return (
-    <main>
-      <PageHeader title="Four kits" note="every tool is in there for a reason">
+    <main className="pb-16">
+      <PageHeader title="What's in the box">
         Each kit has one job: helping a child&apos;s body settle so that play, and then healing, can happen.
-        Here is what&apos;s inside each one, and why.
       </PageHeader>
 
-      {kits.map((kit, i) => {
-        const flip = i % 2 === 1
-        return (
-          <section
-            key={kit.slug}
-            id={kit.slug}
-            aria-labelledby={`${kit.slug}-title`}
-            className={cn("scroll-mt-24 border-t border-ink/15", flip && "bg-paper-deep")}
-          >
-            <div className="mx-auto grid max-w-[88rem] gap-12 px-4 py-20 sm:px-8 lg:grid-cols-12">
-              <div className={cn("lg:col-span-4", flip && "lg:order-2 lg:col-start-9")}>
-                <p className="text-ink-soft">{kit.type}</p>
-                <h2 id={`${kit.slug}-title`} className="mt-2 font-display text-5xl leading-[0.95] sm:text-6xl">
-                  {kit.name}
-                </h2>
-                <p className="mt-5 inline-block -rotate-2 border-[1.5px] border-terracotta px-2.5 py-1 font-mono text-terracotta">
-                  {`$${kit.price} per kit${kit.priceNote ? `, ${kit.priceNote.replace(" · ", ", ")}` : ""}`}
-                </p>
-                <p className="mt-6 text-lg leading-relaxed">{kit.summary}</p>
-                <dl className="mt-6 space-y-1 text-ink-soft">
-                  <div>
-                    <dt className="inline">For: </dt>
-                    <dd className="inline">{kit.serves}</dd>
-                  </div>
-                  <div>
-                    <dt className="inline">Goal: </dt>
-                    <dd className="inline">{kit.goal}</dd>
-                  </div>
-                </dl>
-                <a
-                  href={site.gofundme}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="paper-shadow lift mt-8 inline-block rounded-full border-[1.5px] border-ink bg-terracotta px-6 py-2.5 font-medium text-paper"
-                >
-                  Fund {kit.name}
-                </a>
-              </div>
-              <KitPlate
-                kit={kit}
-                className={cn("lg:col-span-7", flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-6")}
-              />
+      {kits.map((kit, i) => (
+        <section
+          key={kit.slug}
+          id={kit.slug}
+          aria-labelledby={`${kit.slug}-title`}
+          className="wrap grid scroll-mt-20 gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-20"
+        >
+          <div className={cn(i % 2 === 1 && "lg:order-2")}>
+            <Photo
+              photo={kitPhotos[kit.slug]}
+              eager={i === 0}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="aspect-[4/3] w-full rounded-lg lg:sticky lg:top-24 lg:aspect-[4/5]"
+            />
+          </div>
+          <div className="lg:py-8">
+            <h2 id={`${kit.slug}-title`} className="title">
+              {kit.name}
+            </h2>
+            <p className="mt-5 max-w-[46ch] text-xl leading-relaxed">{kit.summary}</p>
+            <p className="mt-4 text-lg text-ink-soft">{kit.serves}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={site.gofundme} target="_blank" rel="noopener noreferrer" className="btn btn-sun">
+                {`Fund one for $${kit.price}`}
+              </a>
+              {kit.priceNote && <span className="text-ink-soft">{kit.priceNote.replace(" · ", ", ")}</span>}
             </div>
-          </section>
-        )
-      })}
+            <h3 className="mt-12 text-lg font-semibold">What&apos;s inside</h3>
+            <ul className="mt-3 divide-y divide-ink/15 border-t border-ink/15">
+              {kit.tools.map((tool) => (
+                <li key={tool.id} className="py-4">
+                  <p className="text-lg font-medium">{tool.name}</p>
+                  {tool.note && <p className="mt-1 max-w-[56ch] leading-relaxed text-ink-soft">{tool.note}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
     </main>
   )
 }

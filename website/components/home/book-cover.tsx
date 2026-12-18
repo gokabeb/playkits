@@ -16,11 +16,11 @@ export function BookCover({ className }: { className?: string }) {
     <div
       role="img"
       aria-label="Come Play With Me, by Karan Gupta"
-      className={`grain relative flex aspect-[2/3] flex-col justify-between overflow-hidden rounded-r-md bg-sage p-7 text-paper ${className ?? ""}`}
+      className={`relative flex aspect-[2/3] flex-col justify-between overflow-hidden rounded-r-md bg-ink p-7 text-white ${className ?? ""}`}
     >
-      <span aria-hidden className="absolute inset-y-0 left-0 w-3 bg-ink/15" />
-      <p className="font-display text-4xl leading-[0.95]">Come Play With Me</p>
-      <p className="font-display text-lg">Karan Gupta</p>
+      <span aria-hidden className="absolute inset-y-0 left-0 w-3 bg-white/10" />
+      <p className="text-4xl font-semibold leading-none tracking-tight">Come Play With Me</p>
+      <p className="text-lg">Karan Gupta</p>
     </div>
   )
 }

@@ -1,19 +1,23 @@
-import { BoxScene } from "@/components/scene/box-scene"
-import { ImpactLedger } from "@/components/home/impact-ledger"
-import { StorySpread } from "@/components/home/story-spread"
+import { Hero } from "@/components/home/hero"
+import { Inside } from "@/components/home/inside"
+import { Story } from "@/components/home/story"
+import { KitList } from "@/components/home/kit-list"
+import { Impact } from "@/components/home/impact"
+import { Give } from "@/components/home/give"
 import { Book } from "@/components/home/book"
-import { PartnerInquiry } from "@/components/home/partner-inquiry"
-import { GiveSection } from "@/components/home/give-section"
+import { PartnerBand } from "@/components/home/partner-band"
 
 export default function HomePage() {
   return (
     <main>
-      <BoxScene />
-      <ImpactLedger />
-      <StorySpread />
+      <Hero />
+      <Inside />
+      <Impact />
+      <Story />
+      <KitList />
+      <Give />
       <Book />
-      <PartnerInquiry />
-      <GiveSection />
+      <PartnerBand />
     </main>
   )
 }

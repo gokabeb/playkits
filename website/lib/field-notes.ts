@@ -1,5 +1,5 @@
 // Field Notes: short journal entries. Only facts we can stand behind.
-// `date` is "YYYY-MM" and optional — leave it out rather than guess.
+// `date` is "YYYY-MM" and optional, leave it out rather than guess.
 
 export type FieldNote = {
   slug: string
@@ -33,7 +33,7 @@ export const fieldNotes: FieldNote[] = [
   {
     slug: "come-play-with-me",
     title: "Come Play With Me",
-    summary: "Karan's book is out — a book about play, and why it matters.",
+    summary: "Karan's book is out, a book about play, and why it matters.",
     body: [
       "Come Play With Me, by Karan Gupta, is now available.",
       "It carries the same belief as the kits: that play is one of the ways children heal.",
@@ -45,7 +45,7 @@ export const fieldNotes: FieldNote[] = [
     summary: "Bubbles and pinwheels look simple. They are a direct line to the vagus nerve.",
     body: [
       "Why do simple things like bubbles and pinwheels calm an anxious child so well? The answer lies in the vagus nerve.",
-      "Both toys ask for a long, slow breath out. That breath engages the body's 'vagal brake', slowing the heart and signalling safety — before a child is asked to think or talk.",
+      "Both toys ask for a long, slow breath out. That breath engages the body's 'vagal brake', slowing the heart and signalling safety, before a child is asked to think or talk.",
       "Trauma unsettles the lower, survival parts of the brain first, so we start there: bottom-up, with the body.",
     ],
   },
@@ -55,7 +55,7 @@ export const fieldNotes: FieldNote[] = [
     summary: "When everyone wins or loses together, play builds empathy instead of rivalry.",
     body: [
       "Competitive games can put a child on guard. Cooperative games work differently: the group wins or loses together.",
-      "That shared goal draws on the pathways tied to empathy and social connection — which is why the Circle kit is built around them.",
+      "That shared goal draws on the pathways tied to empathy and social connection, which is why the Circle kit is built around them.",
     ],
   },
 ]

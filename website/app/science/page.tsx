@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { PageHeader } from "@/components/ui/page-header"
-import { MarginNote } from "@/components/ui/margin-note"
-import { Bubbles, Mandala, Pinwheel, Plush, Putty } from "@/components/paper/anchor-tools"
+import { Photo } from "@/components/ui/photo"
+import { photos } from "@/lib/photos"
 
 export const metadata: Metadata = {
   title: "The science | Playkits.org",
@@ -15,41 +15,41 @@ const layers = [
     name: "Calm",
     system: "the vagal brake",
     body: "A long, slow breath out slows the heart and tells the body it's safe. Bubbles and pinwheels make that breath into a game.",
-    art: [Bubbles, Pinwheel],
+    photo: photos.bigBubble,
   },
   {
     name: "Ground",
     system: "proprioception",
     body: "Squeezing, pressing and kneading give the body clear signals about where it is. Putty and clay pull attention back into the hands.",
-    art: [Putty],
+    photo: photos.putty,
   },
   {
     name: "Connect",
     system: "safe emotional distance",
     body: "A puppet or a plush can say what a child can't yet say themselves. The feeling gets a voice without the child having to be the one holding it.",
-    art: [Plush],
+    photo: photos.plush,
   },
   {
     name: "Think",
     system: "executive function",
     body: "Once the body is settled, the thinking brain comes back online. Games and mandalas give it something to plan, follow and finish.",
-    art: [Mandala],
+    photo: photos.coloring,
   },
 ]
 
 export default function SciencePage() {
   return (
-    <main className="pb-10">
-      <PageHeader title="Start with the body" note="the short version of a long literature">
+    <main>
+      <PageHeader title="Start with the body" photo={photos.bigBubble}>
         Trauma lives in the body before it lives in words. That is why every Playkit starts with breath,
         touch and movement, and gets to talking later.
       </PageHeader>
 
       {/* Three brains */}
-      <section aria-labelledby="brains-title" className="border-t border-ink/15">
-        <div className="mx-auto grid max-w-[88rem] items-center gap-14 px-4 py-20 sm:px-8 lg:grid-cols-12">
+      <section aria-labelledby="brains-title">
+        <div className="wrap grid items-center gap-14 py-20 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 id="brains-title" className="font-display text-4xl leading-[1] sm:text-5xl">
+            <h2 id="brains-title" className="title">
               One brain, built in three layers
             </h2>
             <p className="mt-6 text-lg leading-relaxed">
@@ -73,10 +73,10 @@ export default function SciencePage() {
       </section>
 
       {/* Bottom-up */}
-      <section aria-labelledby="layers-title" className="bg-paper-deep">
-        <div className="mx-auto max-w-[88rem] px-4 py-20 sm:px-8">
+      <section aria-labelledby="layers-title" className="bg-sky">
+        <div className="wrap py-20">
           <div className="max-w-[46rem]">
-            <h2 id="layers-title" className="font-display text-4xl leading-[1] sm:text-5xl">
+            <h2 id="layers-title" className="title">
               So the kits work from the bottom up
             </h2>
             <p className="mt-6 text-lg leading-relaxed">
@@ -84,35 +84,24 @@ export default function SciencePage() {
               mode. Each layer of a kit leans on the one under it.
             </p>
           </div>
-          <ol className="mt-14 flex flex-col-reverse gap-6 lg:flex-row lg:items-end lg:gap-5">
-            {layers.map((layer, i) => (
-              <li
-                key={layer.name}
-                className="grain paper-shadow relative flex-1 bg-paper p-6"
-                style={{ marginBottom: `${i * 2.5}rem` }}
-              >
-                <div className="flex h-20 gap-2">
-                  {layer.art.map((Art, j) => (
-                    <Art key={j} className="aspect-square h-full" />
-                  ))}
-                </div>
-                <h3 className="mt-5 font-display text-3xl">{layer.name}</h3>
-                <p className="font-hand text-xl text-ink-soft">{layer.system}</p>
+          <ol className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {layers.map((layer) => (
+              <li key={layer.name}>
+                <Photo photo={layer.photo} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="aspect-square w-full rounded-lg" />
+                <h3 className="mt-5 text-2xl font-semibold tracking-tight">{layer.name}</h3>
+                <p className="text-ink-soft">{`Works through ${layer.system}`}</p>
                 <p className="mt-3 leading-relaxed">{layer.body}</p>
               </li>
             ))}
           </ol>
-          <MarginNote className="mt-6 text-right lg:mr-10" rotate={2}>
-            the body first, then the feelings, then the thinking
-          </MarginNote>
         </div>
       </section>
 
       {/* Window of tolerance */}
-      <section aria-labelledby="window-title" className="mx-auto max-w-[88rem] px-4 py-20 sm:px-8">
+      <section aria-labelledby="window-title" className="wrap py-20">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 id="window-title" className="font-display text-4xl leading-[1] sm:text-5xl">
+            <h2 id="window-title" className="title">
               Widening the window
             </h2>
             <p className="mt-6 text-lg leading-relaxed">
@@ -128,9 +117,9 @@ export default function SciencePage() {
       </section>
 
       {/* Vagus nerve */}
-      <section aria-labelledby="vagus-title" className="border-t border-ink/15">
-        <div className="mx-auto grid max-w-[88rem] gap-10 px-4 py-20 sm:px-8 lg:grid-cols-12">
-          <h2 id="vagus-title" className="font-display text-4xl leading-[1] sm:text-5xl lg:col-span-4">
+      <section aria-labelledby="vagus-title">
+        <div className="wrap grid gap-10 py-20 lg:grid-cols-12">
+          <h2 id="vagus-title" className="title lg:col-span-4">
             Why breath comes first
           </h2>
           <div className="text-lg leading-relaxed lg:col-span-6 lg:col-start-6">
@@ -151,24 +140,14 @@ export default function SciencePage() {
 }
 
 function BrainLayers() {
-  const label = "font-hand text-[22px]"
+  const row = "mx-auto flex h-24 items-center justify-center rounded-lg text-2xl font-semibold"
   return (
-    <svg viewBox="0 0 460 320" className="paper-art w-full" aria-hidden>
-      {/* Survival */}
-      <path d="M40 250 C 60 214, 400 210, 420 252 C 424 290, 50 300, 40 250 Z" fill="var(--kraft)" stroke="var(--ink)" strokeWidth="1.5" />
-      {/* Feeling */}
-      <path d="M80 182 C 100 140, 370 138, 384 184 C 388 222, 96 230, 80 182 Z" fill="var(--blush)" stroke="var(--ink)" strokeWidth="1.5" />
-      {/* Thinking */}
-      <path d="M120 112 C 140 54, 330 52, 346 112 C 350 150, 132 156, 120 112 Z" fill="var(--sage)" stroke="var(--ink)" strokeWidth="1.5" />
-      <text x="232" y="110" textAnchor="middle" className={label} fill="var(--ink)">thinking</text>
-      <text x="232" y="190" textAnchor="middle" className={label} fill="var(--ink)">feeling</text>
-      <text x="232" y="262" textAnchor="middle" className={label} fill="var(--ink)">survival</text>
-      {/* a pencil arrow climbing the stack */}
-      <path d="M440 280 C 452 200, 440 120, 392 70 M398 84 L 390 68 L 406 70" fill="none" stroke="var(--terracotta)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      <text x="452" y="170" textAnchor="middle" className="font-hand text-[18px]" fill="var(--terracotta)" transform="rotate(-80 452 170)">
-        kits start here, and climb
-      </text>
-    </svg>
+    <div aria-hidden className="space-y-2">
+      <div className={`${row} w-1/2 bg-sky`}>Thinking</div>
+      <div className={`${row} w-3/4 bg-sun/50`}>Feeling</div>
+      <div className={`${row} w-full bg-sun`}>Survival</div>
+      <p className="pt-2 text-center text-ink-soft">The kits start at the bottom and work up.</p>
+    </div>
   )
 }
 
@@ -180,9 +159,9 @@ function WindowChart() {
           A line drifting over time between hyperarousal above, the window of tolerance in the middle, and
           hypoarousal below.
         </title>
-        <rect x="0" y="0" width="640" height="90" fill="var(--terracotta)" opacity="0.16" />
-        <rect x="0" y="90" width="640" height="120" fill="var(--sage)" opacity="0.22" />
-        <rect x="0" y="210" width="640" height="90" fill="var(--dusty)" opacity="0.2" />
+        <rect x="0" y="0" width="640" height="90" fill="var(--sun)" opacity="0.45" />
+        <rect x="0" y="90" width="640" height="120" fill="var(--sky)" />
+        <rect x="0" y="210" width="640" height="90" fill="var(--ink)" opacity="0.14" />
         <path d="M0 90 H 640 M0 210 H 640" stroke="var(--ink)" strokeWidth="1" strokeDasharray="4 5" />
         <path
           d="M10 150 C 60 100, 90 40, 140 50 C 190 60, 180 170, 230 250 C 270 300, 310 210, 350 170 C 390 130, 430 120, 480 150 C 530 180, 570 140, 630 150"
@@ -193,11 +172,11 @@ function WindowChart() {
         />
       </svg>
       <dl className="mt-6 grid gap-4 sm:grid-cols-[auto_1fr] sm:gap-x-6">
-        <dt className="font-display text-xl">Hyperarousal</dt>
+        <dt className="text-lg font-semibold">Hyperarousal</dt>
         <dd className="text-ink-soft">panic, rage, overwhelm</dd>
-        <dt className="font-display text-xl">The window</dt>
+        <dt className="text-lg font-semibold">The window</dt>
         <dd className="text-ink-soft">safe, regulated, able to learn and heal</dd>
-        <dt className="font-display text-xl">Hypoarousal</dt>
+        <dt className="text-lg font-semibold">Hypoarousal</dt>
         <dd className="text-ink-soft">shutdown, numbness, dissociation</dd>
       </dl>
     </div>

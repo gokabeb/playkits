@@ -64,7 +64,7 @@ export const anchor: Kit = {
       id: "bubbles",
       name: "Bubbles",
       tag: "CALM · VAGAL BRAKE",
-      note: "Blowing a bubble that doesn't pop takes a slow, steady breath — the kind that gently applies the body's brakes.",
+      note: "Blowing a bubble that doesn't pop takes a slow, steady breath, the kind that gently applies the body's brakes.",
     },
     {
       id: "putty",
@@ -149,7 +149,7 @@ export const resilience: Kit = {
       id: "breath-straw",
       name: "Pocket breath tool",
       tag: "CALM · VAGAL BRAKE",
-      note: "Slow breathing out works the same in every language — and calms the body first.",
+      note: "Slow breathing out works the same in every language, and calms the body first.",
     },
     {
       id: "plush",
